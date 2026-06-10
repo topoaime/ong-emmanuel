@@ -3,424 +3,363 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ONG Emmanuel – Mission Jesus In Action | Dispositif Blessing</title>
+<title>ONG Emmanuel – Éden-Care | Dispositif Blessing</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Segoe UI',Arial,sans-serif;color:#1a1a1a;background:#fff}
-:root{--or:#E65100;--or-d:#BF360C;--or-v:#FF6D00;--gold:#FFA000;--light:#FFF3E0;--dark:#1a1a1a}
-
-/* NAV */
-nav{background:var(--or-d);padding:0 5%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;box-shadow:0 2px 10px rgba(0,0,0,.3)}
-.nav-logo{color:#fff;font-size:1.2rem;font-weight:700;padding:15px 0}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,Arial,sans-serif;color:#1a1a1a;background:#fff;overflow-x:hidden}
+:root{--gr:#1B5E20;--gr-m:#2E7D32;--gr-l:#388E3C;--gr-xl:#43A047;--gold:#F9A825;--gold-l:#FFD54F;--gold-d:#F57F17;--dark:#0D1F0E;--light:#F1F8E9;--white:#fff;--grey:#546E7A;--grey-l:#ECEFF1}
+nav{background:var(--gr);padding:0 6%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:1000;box-shadow:0 2px 20px rgba(0,0,0,.25);height:64px}
+.nav-logo{color:#fff;font-size:1.15rem;font-weight:800;white-space:nowrap}
 .nav-logo span{color:var(--gold)}
-.nav-links a{color:#fff;text-decoration:none;margin-left:20px;font-size:.9rem;opacity:.9;transition:.2s}
-.nav-links a:hover{opacity:1;color:var(--gold)}
-
-/* HERO */
-.hero{background:linear-gradient(135deg,var(--or-d) 0%,var(--or) 50%,var(--or-v) 100%);color:#fff;padding:80px 5%;text-align:center;position:relative;overflow:hidden}
-.hero::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(255,160,0,.15) 0%,transparent 60%)}
-.hero h1{font-size:3rem;font-weight:900;margin-bottom:10px;text-shadow:0 2px 4px rgba(0,0,0,.2)}
-.hero h2{font-size:1.6rem;color:var(--gold);margin-bottom:15px;font-weight:700}
-.hero p{font-size:1.1rem;opacity:.9;max-width:700px;margin:0 auto 30px}
-.hero-badges{display:flex;justify-content:center;gap:15px;flex-wrap:wrap;margin-bottom:30px}
-.badge{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#fff;padding:8px 18px;border-radius:20px;font-size:.9rem;backdrop-filter:blur(5px)}
-.btn-hero{background:var(--gold);color:#1a1a1a;padding:14px 35px;border-radius:30px;font-size:1.1rem;font-weight:700;text-decoration:none;display:inline-block;transition:.3s;box-shadow:0 4px 15px rgba(0,0,0,.2)}
-.btn-hero:hover{background:#FFD54F;transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.3)}
-
-/* STATS */
-.stats{background:var(--dark);display:flex;justify-content:space-around;padding:25px 5%;flex-wrap:wrap;gap:10px}
-.stat{text-align:center;color:#fff;padding:10px 20px}
-.stat-n{font-size:2.2rem;font-weight:900;color:var(--gold)}
-.stat-l{font-size:.85rem;opacity:.7;margin-top:3px}
-
-/* SECTIONS */
-section{padding:60px 5%}
-.section-title{text-align:center;font-size:2rem;font-weight:800;color:var(--or-d);margin-bottom:10px}
-.section-sub{text-align:center;color:#666;font-size:1rem;margin-bottom:40px;max-width:700px;margin-left:auto;margin-right:auto}
-.section-line{width:60px;height:4px;background:var(--gold);margin:10px auto 30px;border-radius:2px}
-
-/* MISSION CARDS */
-.mission-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
-.m-card{background:var(--light);border-left:5px solid var(--or);border-radius:8px;padding:25px}
-.m-card .icon{font-size:2rem;margin-bottom:12px}
-.m-card h3{color:var(--or-d);font-size:1.1rem;margin-bottom:8px}
-.m-card p{font-size:.95rem;color:#444;line-height:1.6}
-
-/* PROGRAMMES */
-.prog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px}
-.p-card{border-radius:10px;overflow:hidden;box-shadow:0 3px 15px rgba(0,0,0,.1);transition:.3s}
-.p-card:hover{transform:translateY(-5px);box-shadow:0 8px 25px rgba(0,0,0,.15)}
-.p-head{padding:20px;color:#fff;text-align:center}
-.p-head .icon{font-size:2.5rem;margin-bottom:8px}
-.p-head h3{font-size:1rem;font-weight:700}
-.p-body{padding:15px;background:#fff}
-.p-body p{font-size:.9rem;color:#555;line-height:1.5}
-
-/* KIOSQUES */
-.kiosques-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:25px;max-width:1000px;margin:0 auto}
-.k-card{border-radius:12px;overflow:hidden;box-shadow:0 5px 20px rgba(0,0,0,.12);transition:.3s}
-.k-card:hover{transform:translateY(-5px)}
-.k-head{padding:25px;color:#fff;text-align:center}
-.k-price{font-size:2rem;font-weight:900;color:var(--gold);margin:10px 0}
-.k-body{padding:20px;background:#fff}
-.k-feat{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px;font-size:.9rem;color:#444}
-.k-feat .dot{width:8px;height:8px;border-radius:50%;background:var(--or);flex-shrink:0;margin-top:5px}
-
-/* INVESTISSEMENT */
-.inv-section{background:var(--dark);color:#fff;padding:60px 5%}
-.inv-section .section-title{color:var(--gold)}
-.inv-flow{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:5px;margin:30px 0}
-.inv-step{background:var(--or);border-radius:10px;padding:15px 18px;text-align:center;min-width:140px}
-.inv-step .num{font-size:1.8rem;font-weight:900;color:var(--gold)}
-.inv-step .lbl{font-size:.8rem;color:#fff;margin-top:4px}
-.inv-step .sub{font-size:.75rem;color:rgba(255,255,255,.7);margin-top:2px}
-.inv-arr{color:var(--gold);font-size:1.5rem;font-weight:700}
-.inv-boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;margin-top:30px}
-.inv-box{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:20px;text-align:center}
-.inv-box .big{font-size:2rem;font-weight:900;color:var(--gold)}
-.inv-box .desc{font-size:.85rem;color:rgba(255,255,255,.7);margin-top:5px}
-
-/* DEPLOY */
-.waves{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0}
-.wave{padding:30px 20px;text-align:center;color:#fff}
-.wave .wn{font-size:3rem;font-weight:900;color:var(--gold);display:block}
-.wave .wl{font-size:.85rem;opacity:.85;margin-top:5px}
-
-/* PAYMENT */
-.pay-section{background:var(--light);padding:60px 5%}
-.pay-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;justify-content:center}
-.tab-btn{padding:10px 22px;border:2px solid var(--or);border-radius:25px;cursor:pointer;font-size:.9rem;font-weight:600;background:#fff;color:var(--or);transition:.2s}
-.tab-btn.active{background:var(--or);color:#fff}
-.tab-content{display:none;background:#fff;border-radius:12px;padding:30px;box-shadow:0 3px 15px rgba(0,0,0,.08);max-width:650px;margin:0 auto}
-.tab-content.active{display:block}
-.pay-ops{display:flex;gap:12px;flex-wrap:wrap;margin:15px 0}
-.pay-op{padding:10px 20px;border:2px solid #ddd;border-radius:8px;cursor:pointer;font-size:.9rem;transition:.2s;background:#fff}
-.pay-op.selected{border-color:var(--or);background:var(--light);color:var(--or-d);font-weight:600}
-.pay-amounts{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}
-.amount-btn{padding:8px 16px;border:2px solid #ddd;border-radius:20px;cursor:pointer;font-size:.9rem;background:#fff;transition:.2s}
-.amount-btn.selected,.amount-btn:hover{border-color:var(--or);background:var(--or);color:#fff}
-.pay-num{background:var(--light);border:2px dashed var(--or);border-radius:10px;padding:15px 20px;font-size:1.2rem;font-weight:700;color:var(--or-d);text-align:center;cursor:pointer;transition:.2s;margin:15px 0}
-.pay-num:hover{background:var(--or);color:#fff}
-.pay-note{font-size:.85rem;color:#666;font-style:italic;margin-top:8px}
-.pay-form input,.pay-form textarea{width:100%;padding:10px 14px;border:1px solid #ddd;border-radius:8px;font-size:.95rem;margin-bottom:10px;font-family:inherit}
-.pay-form input:focus,.pay-form textarea:focus{border-color:var(--or);outline:none}
-.btn-pay{background:var(--or);color:#fff;padding:12px 30px;border:none;border-radius:25px;font-size:1rem;font-weight:700;cursor:pointer;transition:.3s;width:100%;margin-top:5px}
-.btn-pay:hover{background:var(--or-d);transform:translateY(-1px)}
-.rib-box{background:var(--light);border-radius:8px;padding:15px;font-size:.9rem;line-height:1.8}
-.rib-box strong{color:var(--or-d)}
-
-/* CONTACT */
-.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;max-width:900px;margin:0 auto}
-.c-card{background:#fff;border-radius:10px;padding:25px;text-align:center;box-shadow:0 3px 12px rgba(0,0,0,.08);border-top:4px solid var(--or)}
-.c-card .icon{font-size:2rem;margin-bottom:10px}
-.c-card h3{color:var(--or-d);margin-bottom:8px;font-size:1rem}
-.c-card p{color:#555;font-size:.95rem;line-height:1.6}
-.c-card a{color:var(--or);text-decoration:none;font-weight:600}
-
-/* FOOTER */
-footer{background:var(--dark);color:#fff;padding:30px 5%;text-align:center}
-footer p{opacity:.7;font-size:.9rem;line-height:1.8}
-footer span{color:var(--gold)}
-
-@media(max-width:600px){
-.hero h1{font-size:2rem}.hero h2{font-size:1.2rem}
-.nav-links{display:none}
-.inv-flow{flex-direction:column;align-items:center}
-}
+.nav-links{display:flex;align-items:center;gap:6px}
+.nav-links a{color:rgba(255,255,255,.88);text-decoration:none;padding:8px 14px;border-radius:6px;font-size:.9rem;font-weight:500;transition:.2s}
+.nav-links a:hover{background:rgba(255,255,255,.15);color:#fff}
+.nav-cta{background:var(--gold);color:#1a1a1a!important;font-weight:700!important;border-radius:24px!important;padding:9px 20px!important;margin-left:8px;transition:.25s!important}
+.nav-cta:hover{background:var(--gold-l)!important;transform:translateY(-1px);box-shadow:0 4px 12px rgba(249,168,37,.4)!important}
+.hero{background:linear-gradient(160deg,var(--dark) 0%,var(--gr) 45%,var(--gr-l) 100%);min-height:92vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:80px 6% 60px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 40%,rgba(43,130,43,.3) 0%,transparent 70%)}
+.hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:80px;background:linear-gradient(transparent,#fff);pointer-events:none}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:rgba(255,255,255,.9);padding:8px 20px;border-radius:24px;font-size:.82rem;font-weight:600;letter-spacing:.08em;margin-bottom:28px;backdrop-filter:blur(8px);position:relative}
+.hero h1{font-size:clamp(2.4rem,6vw,4.2rem);font-weight:900;color:#fff;line-height:1.1;margin-bottom:16px;position:relative;text-shadow:0 2px 20px rgba(0,0,0,.2)}
+.hero h1 span{color:var(--gold)}
+.hero p{font-size:clamp(1rem,2vw,1.2rem);color:rgba(255,255,255,.82);max-width:620px;line-height:1.7;margin-bottom:40px;position:relative}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;position:relative}
+.btn-primary{background:var(--gold);color:#1a1a1a;padding:14px 32px;border-radius:32px;font-size:1rem;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:.28s;box-shadow:0 4px 18px rgba(249,168,37,.35)}
+.btn-primary:hover{background:var(--gold-l);transform:translateY(-2px);box-shadow:0 8px 24px rgba(249,168,37,.45)}
+.btn-outline{background:transparent;color:#fff;padding:14px 28px;border-radius:32px;font-size:1rem;font-weight:600;text-decoration:none;border:2px solid rgba(255,255,255,.55);display:inline-flex;align-items:center;gap:8px;transition:.28s}
+.btn-outline:hover{background:rgba(255,255,255,.12);border-color:#fff}
+.stats{background:var(--gr);display:grid;grid-template-columns:repeat(5,1fr)}
+.stat{padding:22px 10px;text-align:center;color:#fff;border-right:1px solid rgba(255,255,255,.12)}
+.stat:last-child{border:none}
+.stat-n{font-size:1.9rem;font-weight:900;color:var(--gold);line-height:1}
+.stat-l{font-size:.78rem;opacity:.75;margin-top:5px}
+section{padding:70px 6%}
+.s-title{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;color:var(--gr);text-align:center;margin-bottom:8px}
+.s-sub{text-align:center;color:var(--grey);max-width:680px;margin:0 auto 44px;font-size:1rem;line-height:1.7}
+.s-chip{display:inline-block;background:var(--light);color:var(--gr);padding:4px 14px;border-radius:12px;font-size:.78rem;font-weight:700;letter-spacing:.05em;margin-bottom:12px;width:100%;text-align:center}
+.mission-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.m-card{background:#fff;border-radius:14px;padding:28px 24px;border:1px solid #e0e0e0;transition:.25s;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.m-card:hover{border-color:var(--gr-l);box-shadow:0 8px 28px rgba(27,94,32,.12);transform:translateY(-3px)}
+.m-icon{width:50px;height:50px;border-radius:12px;background:var(--light);display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:14px}
+.m-card h3{font-size:1rem;font-weight:700;color:var(--gr);margin-bottom:8px}
+.m-card p{font-size:.92rem;color:var(--grey);line-height:1.6}
+.prog-section{background:var(--grey-l)}
+.prog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.p-card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.07);transition:.25s;cursor:pointer}
+.p-card:hover{transform:translateY(-5px);box-shadow:0 12px 32px rgba(0,0,0,.12)}
+.p-head{padding:22px 18px 16px;color:#fff;position:relative}
+.p-num{position:absolute;top:12px;right:14px;background:rgba(255,255,255,.2);width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:700}
+.p-head .icon{font-size:2rem;margin-bottom:10px;display:block}
+.p-head h3{font-size:.95rem;font-weight:700;line-height:1.3}
+.p-body{padding:14px 18px 18px}
+.p-body p{font-size:.88rem;color:var(--grey);line-height:1.55}
+.p-tag{display:inline-block;margin-top:10px;padding:3px 10px;background:var(--light);color:var(--gr);border-radius:10px;font-size:.75rem;font-weight:600}
+.kio-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:26px;max-width:1050px;margin:0 auto}
+.k-card{border-radius:16px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.1);transition:.3s}
+.k-card:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(0,0,0,.14)}
+.k-head{padding:28px 24px 22px;color:#fff;position:relative}
+.k-badge{position:absolute;top:16px;right:16px;background:rgba(255,255,255,.18);padding:4px 10px;border-radius:10px;font-size:.75rem;font-weight:700}
+.k-price{font-size:2.1rem;font-weight:900;color:var(--gold);margin:8px 0 4px}
+.k-name{font-size:1.3rem;font-weight:800;color:#fff}
+.k-sub{font-size:.82rem;opacity:.8;margin-top:4px}
+.k-body{padding:22px 24px;background:#fff}
+.k-feat{display:flex;align-items:flex-start;gap:10px;margin-bottom:11px;font-size:.9rem;color:#444}
+.k-dot{width:22px;height:22px;border-radius:6px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.75rem;margin-top:1px}
+.k-cta{display:block;margin-top:18px;text-align:center;background:var(--gr);color:#fff;padding:11px;border-radius:10px;font-weight:700;font-size:.92rem;text-decoration:none;transition:.2s}
+.k-cta:hover{background:var(--gr-l)}
+.inv-section{background:linear-gradient(135deg,var(--dark) 0%,var(--gr) 100%);color:#fff}
+.inv-section .s-title{color:var(--gold)}
+.inv-section .s-sub{color:rgba(255,255,255,.75)}
+.flow{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;margin-bottom:44px}
+.flow-step{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:16px 20px;text-align:center;min-width:130px;backdrop-filter:blur(6px);transition:.2s}
+.flow-step:hover{background:rgba(255,255,255,.18)}
+.flow-step .fs-icon{font-size:1.6rem;margin-bottom:6px}
+.flow-step .fs-title{font-size:.82rem;font-weight:700;color:var(--gold)}
+.flow-step .fs-sub{font-size:.72rem;color:rgba(255,255,255,.65);margin-top:3px}
+.flow-arrow{color:var(--gold);font-size:1.4rem;font-weight:700;padding:0 4px}
+.inv-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
+.inv-kpi{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:22px 18px;text-align:center}
+.inv-kpi .kv{font-size:2rem;font-weight:900;color:var(--gold)}
+.inv-kpi .kl{font-size:.85rem;color:rgba(255,255,255,.7);margin-top:6px;line-height:1.4}
+.deploy-section{background:var(--grey-l)}
+.waves{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-radius:16px;overflow:hidden;max-width:900px;margin:0 auto}
+.wave{padding:32px 20px;text-align:center;color:#fff}
+.wave-n{font-size:3.2rem;font-weight:900;color:var(--gold);line-height:1}
+.wave-label{font-size:.78rem;font-weight:700;letter-spacing:.06em;margin-top:8px;opacity:.9}
+.wave-sub{font-size:.72rem;opacity:.65;margin-top:4px}
+.pay-section{background:#fff}
+.pay-wrapper{max-width:700px;margin:0 auto}
+.pay-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px;justify-content:center}
+.tab-btn{padding:10px 20px;border:2px solid #ddd;border-radius:24px;cursor:pointer;font-size:.88rem;font-weight:600;background:#fff;color:var(--grey);transition:.2s}
+.tab-btn:hover{border-color:var(--gr-l);color:var(--gr)}
+.tab-btn.active{background:var(--gr);color:#fff;border-color:var(--gr)}
+.tab-pane{display:none}
+.tab-pane.active{display:block}
+.pay-card{background:#fff;border:1px solid #e0e0e0;border-radius:16px;padding:30px;box-shadow:0 3px 16px rgba(0,0,0,.07)}
+.pay-card h3{color:var(--gr);font-size:1.1rem;margin-bottom:18px;font-weight:700}
+.pay-ops{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.pay-op{padding:10px 18px;border:2px solid #ddd;border-radius:10px;cursor:pointer;font-size:.9rem;font-weight:500;transition:.2s;background:#fff}
+.pay-op:hover,.pay-op.sel{border-color:var(--gr);background:var(--light);color:var(--gr);font-weight:600}
+.amounts{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.amt{padding:9px 18px;border:2px solid #ddd;border-radius:20px;cursor:pointer;font-size:.9rem;background:#fff;transition:.2s}
+.amt:hover,.amt.sel{background:var(--gr);color:#fff;border-color:var(--gr)}
+.num-box{background:var(--light);border:2px dashed var(--gr-l);border-radius:12px;padding:16px 20px;text-align:center;cursor:pointer;transition:.2s;font-size:1.1rem;font-weight:700;color:var(--gr);margin-bottom:6px}
+.num-box:hover{background:var(--gr);color:#fff}
+.pay-note{font-size:.82rem;color:var(--grey);font-style:italic;margin-bottom:16px}
+.pay-steps{background:var(--light);border-radius:10px;padding:14px 18px;margin-bottom:18px;font-size:.88rem;color:#333;line-height:1.8}
+.pay-form input,.pay-form textarea{width:100%;padding:11px 14px;border:1px solid #ddd;border-radius:10px;font-size:.95rem;margin-bottom:10px;font-family:inherit;transition:.2s}
+.pay-form input:focus,.pay-form textarea:focus{border-color:var(--gr);outline:none}
+.btn-confirm{width:100%;background:var(--gr);color:#fff;padding:13px;border:none;border-radius:12px;font-size:1rem;font-weight:700;cursor:pointer;transition:.25s}
+.btn-confirm:hover{background:var(--gr-l);transform:translateY(-1px)}
+.rib{background:var(--light);border-radius:10px;padding:16px 18px;font-size:.9rem;line-height:1.9;margin-bottom:16px}
+.rib strong{color:var(--gr)}
+.contact-section{background:var(--grey-l)}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;max-width:900px;margin:0 auto}
+.c-card{background:#fff;border-radius:14px;padding:26px 22px;text-align:center;box-shadow:0 2px 12px rgba(0,0,0,.07);transition:.25s;border-top:4px solid var(--gr)}
+.c-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.1)}
+.c-icon{font-size:2rem;margin-bottom:12px}
+.c-card h3{color:var(--gr);font-size:.95rem;font-weight:700;margin-bottom:8px}
+.c-card p,.c-card a{color:#555;font-size:.92rem;line-height:1.6;text-decoration:none}
+.c-card a:hover{color:var(--gr);text-decoration:underline}
+footer{background:var(--dark);color:#fff;padding:36px 6%;text-align:center}
+footer p{font-size:.88rem;line-height:1.9;opacity:.75}
+footer span{color:var(--gold);opacity:1}
+footer .foot-links{margin-top:12px;display:flex;justify-content:center;gap:20px;flex-wrap:wrap}
+footer .foot-links a{color:rgba(255,255,255,.55);font-size:.82rem;text-decoration:none;transition:.2s}
+footer .foot-links a:hover{color:var(--gold)}
+.fade-in{opacity:0;transform:translateY(20px);transition:.6s ease}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+@media(max-width:768px){.nav-links a:not(.nav-cta){display:none}.stats{grid-template-columns:repeat(3,1fr)}.waves{grid-template-columns:repeat(2,1fr)}.flow{flex-direction:column;align-items:center}}
 </style>
 </head>
 <body>
 
-<!-- NAV -->
 <nav>
-  <div class="nav-logo">ONG <span>Emmanuel</span></div>
+  <div class="nav-logo">ONG <span>Emmanuel</span> · Éden-Care</div>
   <div class="nav-links">
     <a href="#mission">Mission</a>
     <a href="#programmes">Programmes</a>
-    <a href="#kiosques">Kiosques</a>
-    <a href="#investissement">Investir</a>
-    <a href="#paiement">Paiement</a>
-    <a href="#contact">Contact</a>
+    <a href="#dispositif">Dispositif</a>
+    <a href="#investir">Investir</a>
+    <a href="#deploiement">Déploiement</a>
+    <a href="#paiement" class="nav-cta">💰 Investir maintenant</a>
   </div>
 </nav>
 
-<!-- HERO -->
 <div class="hero">
-  <h1>ONG EMMANUEL</h1>
-  <h2>Mission Jesus In Action</h2>
-  <p>Programme Éden-Care · Dispositif Blessing<br>Kiosques de restauration mobile clés-en-main pour 200 familles d'Abidjan</p>
-  <div class="hero-badges">
-    <span class="badge">✅ ONG officielle – J.O. n°104/2023</span>
-    <span class="badge">🏪 200 kiosques Blessing</span>
-    <span class="badge">💰 Partenariat investisseurs</span>
-    <span class="badge">📍 Abidjan, Côte d'Ivoire</span>
+  <div class="hero-badge">PROGRAMME ÉDEN-CARE · ABIDJAN · CÔTE D'IVOIRE</div>
+  <h1>200 familles. 200 emplois.<br><span>Le Dispositif Blessing.</span></h1>
+  <p>L'ONG Emmanuel crée des kiosques de restauration mobile pour des familles vulnérables d'Abidjan. Investissez, soyez remboursé sur 24 mois, changez une vie.</p>
+  <div class="hero-btns">
+    <a href="#paiement" class="btn-primary">💰 Investir maintenant</a>
+    <a href="#dispositif" class="btn-outline">🏪 Découvrir les kiosques</a>
+    <a href="#programmes" class="btn-outline">📋 Nos programmes</a>
   </div>
-  <a href="#investissement" class="btn-hero">Devenir Investisseur Partenaire →</a>
 </div>
 
-<!-- STATS -->
 <div class="stats">
   <div class="stat"><div class="stat-n">200</div><div class="stat-l">Familles cibles</div></div>
   <div class="stat"><div class="stat-n">450K–550K</div><div class="stat-l">FCFA / kiosque</div></div>
-  <div class="stat"><div class="stat-n">24</div><div class="stat-l">Mois de remboursement</div></div>
+  <div class="stat"><div class="stat-n">24 mois</div><div class="stat-l">Remboursement</div></div>
   <div class="stat"><div class="stat-n">5</div><div class="stat-l">Programmes</div></div>
   <div class="stat"><div class="stat-n">2023</div><div class="stat-l">ONG officielle</div></div>
 </div>
 
-<!-- MISSION -->
 <section id="mission">
-  <div class="section-title">Notre Mission</div>
-  <div class="section-line"></div>
-  <p class="section-sub">L'ONG Emmanuel crée des opportunités économiques durables pour les familles vulnérables d'Abidjan, à travers la formation, l'équipement et l'accompagnement.</p>
+  <div class="s-chip">QUI SOMMES-NOUS</div>
+  <h2 class="s-title">Notre Mission</h2>
+  <p class="s-sub">L'ONG Emmanuel lutte contre le chômage et la pauvreté à Abidjan en créant des opportunités économiques durables pour les familles vulnérables.</p>
   <div class="mission-grid">
-    <div class="m-card"><div class="icon">🎯</div><h3>Mission</h3><p>Lutter contre le chômage par la création d'emplois indépendants durables pour les familles dans le besoin.</p></div>
-    <div class="m-card"><div class="icon">🔭</div><h3>Vision</h3><p>200 kiosques Blessing à Abidjan, 1 000 familles autonomes à l'horizon 2030.</p></div>
-    <div class="m-card"><div class="icon">🏛️</div><h3>Légalité</h3><p>ONG officielle n° 0292/MIS/DGAT/DAG//SDVA, publiée au J.O. n°104 du 28/12/2023.</p></div>
-    <div class="m-card"><div class="icon">🤝</div><h3>Partenariat</h3><p>Un modèle gagnant-gagnant : les investisseurs financent, l'ONG déploie, les familles s'autonomisent.</p></div>
+    <div class="m-card fade-in"><div class="m-icon">🎯</div><h3>Mission</h3><p>Lutter contre le chômage par la création d'emplois indépendants et durables pour les familles dans le besoin à Abidjan.</p></div>
+    <div class="m-card fade-in"><div class="m-icon">🔭</div><h3>Vision</h3><p>200 kiosques Blessing à Abidjan en 4 vagues, pour 1 000 familles autonomes à l'horizon 2030.</p></div>
+    <div class="m-card fade-in"><div class="m-icon">🏛️</div><h3>Légalité</h3><p>ONG officielle n° 0292/MIS/DGAT/DAG//SDVA, publiée au Journal Officiel n°104 du 28/12/2023.</p></div>
+    <div class="m-card fade-in"><div class="m-icon">🤝</div><h3>Partenariat</h3><p>Un modèle gagnant-gagnant : les investisseurs financent, l'ONG déploie et forme, les familles s'autonomisent.</p></div>
   </div>
 </section>
 
-<!-- PROGRAMMES -->
-<section id="programmes" style="background:#f8f8f8">
-  <div class="section-title">Les 5 Programmes Éden-Care</div>
-  <div class="section-line"></div>
+<section id="programmes" class="prog-section">
+  <div class="s-chip">ÉDEN-CARE</div>
+  <h2 class="s-title">Les 5 Programmes</h2>
+  <p class="s-sub">Le Programme Éden-Care repose sur 5 piliers complémentaires formant un écosystème complet pour l'autonomisation économique.</p>
   <div class="prog-grid">
-    <div class="p-card"><div class="p-head" style="background:var(--or)"><div class="icon">🏪</div><h3>Dispositif Blessing</h3></div><div class="p-body"><p>Kiosques de restauration mobile clés-en-main remis à des familles vulnérables.</p></div></div>
-    <div class="p-card"><div class="p-head" style="background:#1565C0"><div class="icon">🍴</div><h3>KM – Kiosques & Boutiques</h3></div><div class="p-body"><p>Fast-food, restauration ivoirienne, jus et services de proximité.</p></div></div>
-    <div class="p-card"><div class="p-head" style="background:var(--or-d)"><div class="icon">📦</div><h3>Fourniture Ingrédients</h3></div><div class="p-body"><p>Approvisionnement direct en alimentation, vivriers, volaille et pâtisserie.</p></div></div>
-    <div class="p-card"><div class="p-head" style="background:#6A1B9A"><div class="icon">🎓</div><h3>Formation & Accompagnement</h3></div><div class="p-body"><p>6 modules pratiques + suivi mensuel sur 24 mois par kiosque installé.</p></div></div>
-    <div class="p-card"><div class="p-head" style="background:#B71C1C"><div class="icon">💰</div><h3>Partenariat Investisseurs</h3></div><div class="p-body"><p>Financement des kiosques avec remboursement sur 24 mois + bonus garanti.</p></div></div>
+    <div class="p-card fade-in"><div class="p-head" style="background:#1B5E20"><span class="icon">🏪</span><div class="p-num">1</div><h3>Dispositif Blessing</h3></div><div class="p-body"><p>Kiosques de restauration mobile clés-en-main remis à des familles vulnérables.</p><span class="p-tag">Programme phare</span></div></div>
+    <div class="p-card fade-in"><div class="p-head" style="background:#1565C0"><span class="icon">🍴</span><div class="p-num">2</div><h3>KM – Kiosques & Boutiques</h3></div><div class="p-body"><p>Fast-food, restauration ivoirienne, jus et services de proximité sur Abidjan.</p><span class="p-tag">Commercial</span></div></div>
+    <div class="p-card fade-in"><div class="p-head" style="background:#E65100"><span class="icon">📦</span><div class="p-num">3</div><h3>Fourniture Ingrédients</h3></div><div class="p-body"><p>Approvisionnement direct : alimentation, vivriers, volaille et pâtisserie.</p><span class="p-tag">Approvisionnement</span></div></div>
+    <div class="p-card fade-in"><div class="p-head" style="background:#6A1B9A"><span class="icon">🎓</span><div class="p-num">4</div><h3>Formation & Accompagnement</h3></div><div class="p-body"><p>6 modules pratiques + suivi mensuel sur 24 mois pour chaque kiosque.</p><span class="p-tag">Formation</span></div></div>
+    <div class="p-card fade-in"><div class="p-head" style="background:#B71C1C"><span class="icon">💰</span><div class="p-num">5</div><h3>Partenariat Investisseurs</h3></div><div class="p-body"><p>Financement des kiosques avec remboursement sur 24 mois + bonus en 5 tranches.</p><span class="p-tag">Investissement</span></div></div>
   </div>
 </section>
 
-<!-- KIOSQUES -->
-<section id="kiosques">
-  <div class="section-title">Les 3 Équipements Blessing</div>
-  <div class="section-line"></div>
-  <p class="section-sub">Choisissez le modèle qui correspond à votre investissement. Chaque kiosque est livré clé-en-main avec formation complète.</p>
-  <div class="kiosques-grid">
-    <div class="k-card">
-      <div class="k-head" style="background:var(--or-d)">
-        <div style="font-size:2.5rem">🔵</div>
-        <h3 style="color:#fff;font-size:1.3rem;margin:8px 0">Conteneur Beraca</h3>
-        <div class="k-price">450 000 FCFA</div>
-        <div style="font-size:.85rem;opacity:.8">Investissement minimum</div>
-      </div>
-      <div class="k-body">
-        <div class="k-feat"><div class="dot"></div>Structure robuste et durable</div>
-        <div class="k-feat"><div class="dot"></div>Idéal pour emplacements fixes</div>
-        <div class="k-feat"><div class="dot"></div>Grande capacité de stockage</div>
-        <div class="k-feat"><div class="dot"></div>Marchés, carrefours, abords d'écoles</div>
-      </div>
+<section id="dispositif">
+  <div class="s-chip">DISPOSITIF BLESSING</div>
+  <h2 class="s-title">Les 3 Équipements</h2>
+  <p class="s-sub">Chaque kiosque est livré clé-en-main avec formation complète et circuit d'approvisionnement assuré par l'ONG.</p>
+  <div class="kio-grid">
+    <div class="k-card fade-in">
+      <div class="k-head" style="background:linear-gradient(135deg,#1B5E20,#2E7D32)"><span class="k-badge">Minimum</span><div style="font-size:2.2rem;margin-bottom:10px">🔵</div><div class="k-name">Conteneur Beraca</div><div class="k-price">450 000 FCFA</div><div class="k-sub">Exploitation fixe · Investissement d'entrée</div></div>
+      <div class="k-body"><div class="k-feat"><div class="k-dot" style="background:#E8F5E9">🏗️</div>Structure robuste et durable</div><div class="k-feat"><div class="k-dot" style="background:#E8F5E9">📍</div>Idéal pour emplacements fixes</div><div class="k-feat"><div class="k-dot" style="background:#E8F5E9">📦</div>Grande capacité de stockage</div><div class="k-feat"><div class="k-dot" style="background:#E8F5E9">💰</div>Investissement minimum de la gamme</div><a href="#paiement" class="k-cta">Investir dans ce kiosque →</a></div>
     </div>
-    <div class="k-card">
-      <div class="k-head" style="background:var(--or)">
-        <div style="font-size:2.5rem">🟡</div>
-        <h3 style="color:#fff;font-size:1.3rem;margin:8px 0">Garba Express</h3>
-        <div class="k-price">500 000 FCFA</div>
-        <div style="font-size:.85rem;opacity:.8">Table professionnelle mobile</div>
-      </div>
-      <div class="k-body">
-        <div class="k-feat"><div class="dot"></div>Cuisine ivoirienne : Garba, Atiéké, Aloco</div>
-        <div class="k-feat"><div class="dot"></div>Entièrement démontable et mobile</div>
-        <div class="k-feat"><div class="dot"></div>Gazinière 2 feux intégrée</div>
-        <div class="k-feat"><div class="dot"></div>Coffre de conservation inclus</div>
-      </div>
+    <div class="k-card fade-in">
+      <div class="k-head" style="background:linear-gradient(135deg,#F57F17,#F9A825)"><span class="k-badge">Populaire</span><div style="font-size:2.2rem;margin-bottom:10px">🟡</div><div class="k-name">Garba Express</div><div class="k-price">500 000 FCFA</div><div class="k-sub">Table professionnelle mobile · Cuisine ivoirienne</div></div>
+      <div class="k-body"><div class="k-feat"><div class="k-dot" style="background:#FFF9C4">🍽️</div>Garba, Atiéké, Aloco, Beignets</div><div class="k-feat"><div class="k-dot" style="background:#FFF9C4">🔧</div>Entièrement démontable et mobile</div><div class="k-feat"><div class="k-dot" style="background:#FFF9C4">⛽</div>Gazinière 2 feux intégrée</div><div class="k-feat"><div class="k-dot" style="background:#FFF9C4">📦</div>Coffre de conservation inclus</div><a href="#paiement" class="k-cta" style="background:#F9A825;color:#1a1a1a">Investir dans ce kiosque →</a></div>
     </div>
-    <div class="k-card">
-      <div class="k-head" style="background:var(--or-v)">
-        <div style="font-size:2.5rem">🟢</div>
-        <h3 style="color:#fff;font-size:1.3rem;margin:8px 0">Kiosque Mobile</h3>
-        <div class="k-price">550 000 FCFA</div>
-        <div style="font-size:.85rem;opacity:.8">Le kiosque phare – multifonction</div>
-      </div>
-      <div class="k-body">
-        <div class="k-feat"><div class="dot"></div>Four professionnel à 5 feux</div>
-        <div class="k-feat"><div class="dot"></div>2 sèche-pains intégrés</div>
-        <div class="k-feat"><div class="dot"></div>Grand coffre de conservation</div>
-        <div class="k-feat"><div class="dot"></div>Toiture et ailes d'exposition mobiles</div>
-      </div>
+    <div class="k-card fade-in">
+      <div class="k-head" style="background:linear-gradient(135deg,#1B5E20,#43A047)"><span class="k-badge">Premium</span><div style="font-size:2.2rem;margin-bottom:10px">🟢</div><div class="k-name">Kiosque Mobile</div><div class="k-price">550 000 FCFA</div><div class="k-sub">Multifonction · Le kiosque phare</div></div>
+      <div class="k-body"><div class="k-feat"><div class="k-dot" style="background:#E8F5E9">🔥</div>Four professionnel à 5 feux</div><div class="k-feat"><div class="k-dot" style="background:#E8F5E9">🍞</div>2 sèche-pains intégrés</div><div class="k-feat"><div class="k-dot" style="background:#E8F5E9">☂️</div>Toiture & ailes d'exposition mobiles</div><div class="k-feat"><div class="k-dot" style="background:#E8F5E9">📦</div>Grand coffre de conservation</div><a href="#paiement" class="k-cta">Investir dans ce kiosque →</a></div>
     </div>
   </div>
 </section>
 
-<!-- INVESTISSEMENT -->
-<div class="inv-section" id="investissement">
-  <div class="section-title">Opportunité d'Investissement</div>
-  <div style="width:60px;height:4px;background:var(--gold);margin:10px auto 20px;border-radius:2px"></div>
-  <p style="text-align:center;opacity:.8;max-width:700px;margin:0 auto 30px">Partenariat gagnant-gagnant : vous financez un kiosque, l'ONG le déploie et forme la famille bénéficiaire, vous êtes remboursé sur 24 mois avec un bonus.</p>
-  <div class="inv-flow">
-    <div class="inv-step"><div class="num">💰</div><div class="lbl">VOUS INVESTISSEZ</div><div class="sub">450K–550K FCFA</div></div>
-    <div class="inv-arr">→</div>
-    <div class="inv-step"><div class="num">✍️</div><div class="lbl">CONTRAT OFFICIEL</div><div class="sub">Signé & sécurisé</div></div>
-    <div class="inv-arr">→</div>
-    <div class="inv-step"><div class="num">🏗️</div><div class="lbl">ONG INSTALLE</div><div class="sub">Kiosque + formation</div></div>
-    <div class="inv-arr">→</div>
-    <div class="inv-step"><div class="num">⏳</div><div class="lbl">3 MOIS DE GRÂCE</div><div class="sub">Démarrage activité</div></div>
-    <div class="inv-arr">→</div>
-    <div class="inv-step"><div class="num">💵</div><div class="lbl">24 MENSUALITÉS</div><div class="sub">Remboursements</div></div>
-    <div class="inv-arr">→</div>
-    <div class="inv-step"><div class="num">🎁</div><div class="lbl">BONUS</div><div class="sub">5 tranches</div></div>
+<section id="investir" class="inv-section">
+  <div class="s-chip" style="background:rgba(255,255,255,.12);color:var(--gold)">PARTENARIAT</div>
+  <h2 class="s-title">Comment ça marche ?</h2>
+  <p class="s-sub">Un processus simple et sécurisé, formalisé par un contrat officiel à chaque étape.</p>
+  <div class="flow">
+    <div class="flow-step"><div class="fs-icon">💰</div><div class="fs-title">VOUS INVESTISSEZ</div><div class="fs-sub">450K – 550K FCFA</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="fs-icon">✍️</div><div class="fs-title">CONTRAT SIGNÉ</div><div class="fs-sub">Sécurisé & officiel</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="fs-icon">🏗️</div><div class="fs-title">ONG INSTALLE</div><div class="fs-sub">Kiosque + formation</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="fs-icon">⏳</div><div class="fs-title">3 MOIS DE GRÂCE</div><div class="fs-sub">Démarrage activité</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="fs-icon">💵</div><div class="fs-title">24 MENSUALITÉS</div><div class="fs-sub">Remboursements</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="fs-icon">🎁</div><div class="fs-title">BONUS</div><div class="fs-sub">5 tranches</div></div>
   </div>
-  <div class="inv-boxes">
-    <div class="inv-box"><div class="big">3 mois</div><div class="desc">Période de grâce</div></div>
-    <div class="inv-box"><div class="big">24</div><div class="desc">Mensualités de remboursement</div></div>
-    <div class="inv-box"><div class="big">5</div><div class="desc">Tranches de bonus investisseur</div></div>
-    <div class="inv-box"><div class="big">200</div><div class="desc">Familles bénéficiaires visées</div></div>
+  <div class="inv-kpis">
+    <div class="inv-kpi"><div class="kv">3 mois</div><div class="kl">Période de grâce avant premier remboursement</div></div>
+    <div class="inv-kpi"><div class="kv">24</div><div class="kl">Mensualités de remboursement régulières</div></div>
+    <div class="inv-kpi"><div class="kv">5</div><div class="kl">Tranches de bonus investisseur garanti</div></div>
+    <div class="inv-kpi"><div class="kv">450K–550K</div><div class="kl">FCFA par kiosque financé</div></div>
+    <div class="inv-kpi"><div class="kv">200</div><div class="kl">Familles bénéficiaires visées</div></div>
   </div>
+</section>
 
-  <!-- WAVES -->
-  <div style="margin-top:40px">
-    <div style="text-align:center;color:var(--gold);font-size:1.3rem;font-weight:700;margin-bottom:20px">Plan de Déploiement – 4 Vagues</div>
-    <div class="waves">
-      <div class="wave" style="background:#BF360C"><span class="wn">50</span><div class="wl">VAGUE 1 – Pilote Abidjan</div></div>
-      <div class="wave" style="background:#E65100"><span class="wn">100</span><div class="wl">VAGUE 2 – Extension</div></div>
-      <div class="wave" style="background:#FF6D00"><span class="wn">150</span><div class="wl">VAGUE 3 – Croissance</div></div>
-      <div class="wave" style="background:var(--gold);color:#1a1a1a"><span class="wn" style="color:var(--or-d)">200</span><div class="wl" style="color:#333">VAGUE 4 – Objectif final</div></div>
-    </div>
+<section id="deploiement" class="deploy-section">
+  <div class="s-chip">PLAN DE DÉPLOIEMENT</div>
+  <h2 class="s-title">200 Kiosques en 4 Vagues</h2>
+  <p class="s-sub">Un déploiement progressif et maîtrisé sur Abidjan, avec suivi rigoureux à chaque étape.</p>
+  <div class="waves">
+    <div class="wave" style="background:#1B5E20"><div class="wave-n">50</div><div class="wave-label">VAGUE 1</div><div class="wave-sub">Pilote Abidjan · 2026</div></div>
+    <div class="wave" style="background:#2E7D32"><div class="wave-n">100</div><div class="wave-label">VAGUE 2</div><div class="wave-sub">Extension · 2026</div></div>
+    <div class="wave" style="background:#388E3C"><div class="wave-n">150</div><div class="wave-label">VAGUE 3</div><div class="wave-sub">Croissance · 2027</div></div>
+    <div class="wave" style="background:#43A047"><div class="wave-n">200</div><div class="wave-label">VAGUE 4</div><div class="wave-sub">Objectif final · 2028</div></div>
   </div>
-</div>
+</section>
 
-<!-- PAIEMENT -->
-<div class="pay-section" id="paiement">
-  <div class="section-title">Effectuer un Versement</div>
-  <div class="section-line"></div>
-  <p class="section-sub">Versez votre investissement via la méthode qui vous convient. Chaque versement est confirmé par un reçu officiel de l'ONG.</p>
-
-  <div class="pay-tabs">
-    <button class="tab-btn active" onclick="showTab('orange')">🟠 Orange Money</button>
-    <button class="tab-btn" onclick="showTab('mtn')">🟡 MTN Mobile Money</button>
-    <button class="tab-btn" onclick="showTab('virement')">🏦 Virement Bancaire</button>
-    <button class="tab-btn" onclick="showTab('especes')">💵 Espèces</button>
-  </div>
-
-  <!-- Orange Money -->
-  <div class="tab-content active" id="tab-orange">
-    <h3 style="color:var(--or-d);margin-bottom:15px">🟠 Paiement via Orange Money</h3>
-    <p style="font-size:.9rem;color:#555;margin-bottom:15px">Choisissez votre opérateur Orange :</p>
-    <div class="pay-ops">
-      <div class="pay-op selected" onclick="selectOp(this,'0546033025')">+225 05 46 03 30 25</div>
-      <div class="pay-op" onclick="selectOp(this,'0747446373')">+225 07 47 44 63 73</div>
+<section id="paiement" class="pay-section">
+  <div class="s-chip">VERSEMENT</div>
+  <h2 class="s-title">Effectuer un Versement</h2>
+  <p class="s-sub">Choisissez votre méthode de paiement. Chaque versement est confirmé par un reçu officiel de l'ONG Emmanuel.</p>
+  <div class="pay-wrapper">
+    <div class="pay-tabs">
+      <button class="tab-btn active" onclick="showTab('orange',this)">🟠 Orange Money</button>
+      <button class="tab-btn" onclick="showTab('mtn',this)">🟡 MTN MoMo</button>
+      <button class="tab-btn" onclick="showTab('virement',this)">🏦 Virement</button>
+      <button class="tab-btn" onclick="showTab('especes',this)">💵 Espèces</button>
     </div>
-    <p style="font-size:.9rem;color:#555;margin-bottom:10px">Montant :</p>
-    <div class="pay-amounts">
-      <div class="amount-btn" onclick="selectAmt(this,'450000')">450 000 FCFA</div>
-      <div class="amount-btn" onclick="selectAmt(this,'500000')">500 000 FCFA</div>
-      <div class="amount-btn" onclick="selectAmt(this,'550000')">550 000 FCFA</div>
+    <div class="tab-pane active" id="pane-orange">
+      <div class="pay-card">
+        <h3>🟠 Paiement Orange Money</h3>
+        <p style="font-size:.9rem;color:#555;margin-bottom:14px">Sélectionnez le numéro Orange :</p>
+        <div class="pay-ops">
+          <div class="pay-op sel" onclick="selOp(this,'0546033025','orange')">📱 05 46 03 30 25</div>
+          <div class="pay-op" onclick="selOp(this,'0747446373','orange')">📱 07 47 44 63 73</div>
+        </div>
+        <p style="font-size:.9rem;color:#555;margin-bottom:10px">Montant :</p>
+        <div class="amounts">
+          <div class="amt" onclick="selAmt(this)">450 000 FCFA</div>
+          <div class="amt" onclick="selAmt(this)">500 000 FCFA</div>
+          <div class="amt" onclick="selAmt(this)">550 000 FCFA</div>
+          <div class="amt" onclick="selAmt(this)">Autre montant</div>
+        </div>
+        <div class="num-box" id="num-orange" onclick="copyTel('0546033025')">📋 Copier le numéro : +225 05 46 03 30 25</div>
+        <p class="pay-note">Cliquez pour copier le numéro dans votre presse-papiers</p>
+        <div class="pay-steps"><strong>Étapes :</strong> Composez <strong>#144#</strong> → Envoyer de l'argent → Numéro → Montant → Confirmer avec code PIN</div>
+        <div class="pay-form">
+          <p style="font-weight:700;color:var(--gr);margin-bottom:12px">✅ Confirmer votre versement :</p>
+          <input type="text" id="nom-o" placeholder="Votre nom complet *">
+          <input type="tel" id="tel-o" placeholder="Votre numéro de téléphone *">
+          <input type="text" id="mnt-o" placeholder="Montant envoyé (ex: 550000 FCFA) *">
+          <button class="btn-confirm" onclick="confirmer('orange')">💬 Confirmer via WhatsApp</button>
+        </div>
+      </div>
     </div>
-    <div class="pay-num" id="orange-num" onclick="copyNum('0546033025')">📱 Appuyez pour copier : +225 05 46 03 30 25</div>
-    <p style="font-size:.85rem;color:var(--or-d);margin-bottom:15px">📋 Étapes : Composez #144# → Envoyer de l'argent → Entrez le numéro → Entrez le montant → Confirmez</p>
-    <div class="pay-form">
-      <p style="font-weight:600;color:var(--or-d);margin-bottom:10px">Confirmez votre versement :</p>
-      <input type="text" placeholder="Votre nom complet" id="nom-orange">
-      <input type="tel" placeholder="Votre numéro de téléphone" id="tel-orange">
-      <input type="text" placeholder="Montant envoyé (ex: 550000)" id="mnt-orange">
-      <button class="btn-pay" onclick="confirmPayment('orange')">✅ Confirmer le versement par WhatsApp</button>
+    <div class="tab-pane" id="pane-mtn">
+      <div class="pay-card">
+        <h3>🟡 Paiement MTN Mobile Money</h3>
+        <div class="num-box" onclick="copyTel('0747446373')">📋 Copier : +225 07 47 44 63 73</div>
+        <p class="pay-note">Cliquez pour copier</p>
+        <div class="pay-steps"><strong>Étapes :</strong> Composez <strong>*133#</strong> → Transfert d'argent → Numéro bénéficiaire → Montant → Code PIN → Confirmer</div>
+        <div class="pay-form">
+          <input type="text" id="nom-m" placeholder="Votre nom complet *">
+          <input type="tel" id="tel-m" placeholder="Votre numéro de téléphone *">
+          <input type="text" id="mnt-m" placeholder="Montant envoyé (ex: 500000 FCFA) *">
+          <button class="btn-confirm" onclick="confirmer('mtn')">💬 Confirmer via WhatsApp</button>
+        </div>
+      </div>
     </div>
-  </div>
-
-  <!-- MTN -->
-  <div class="tab-content" id="tab-mtn">
-    <h3 style="color:#FFA000;margin-bottom:15px">🟡 Paiement via MTN Mobile Money</h3>
-    <div class="pay-num" onclick="copyNum('0747446373')">📱 Numéro MTN MoMo : +225 07 47 44 63 73</div>
-    <p style="font-size:.85rem;color:var(--or-d);margin-bottom:15px">📋 Étapes : Composez *133# → Transfert d'argent → Entrez le numéro → Montant → Confirmez avec votre PIN</p>
-    <div class="pay-form">
-      <p style="font-weight:600;color:var(--or-d);margin-bottom:10px">Confirmez votre versement :</p>
-      <input type="text" placeholder="Votre nom complet" id="nom-mtn">
-      <input type="tel" placeholder="Votre numéro de téléphone" id="tel-mtn">
-      <input type="text" placeholder="Montant envoyé (ex: 450000)" id="mnt-mtn">
-      <button class="btn-pay" onclick="confirmPayment('mtn')">✅ Confirmer le versement par WhatsApp</button>
+    <div class="tab-pane" id="pane-virement">
+      <div class="pay-card">
+        <h3>🏦 Virement Bancaire</h3>
+        <div class="rib"><strong>Banque :</strong> [À compléter par l'ONG]<br><strong>Titulaire :</strong> ONG Emmanuel – Mission Jesus In Action<br><strong>IBAN / RIB :</strong> [À compléter par l'ONG]<br><strong>Motif :</strong> Investissement Dispositif Blessing – [Votre Nom]</div>
+        <div class="pay-form">
+          <input type="text" id="nom-v" placeholder="Votre nom complet *">
+          <input type="email" id="email-v" placeholder="Votre email *">
+          <input type="text" id="ref-v" placeholder="Référence / N° du virement *">
+          <textarea rows="2" id="comm-v" placeholder="Commentaire (facultatif)"></textarea>
+          <button class="btn-confirm" onclick="confirmer('virement')">📧 Notifier l'ONG du virement</button>
+        </div>
+      </div>
     </div>
-  </div>
-
-  <!-- Virement -->
-  <div class="tab-content" id="tab-virement">
-    <h3 style="color:var(--or-d);margin-bottom:15px">🏦 Virement Bancaire</h3>
-    <p style="color:#555;font-size:.9rem;margin-bottom:15px">Effectuez un virement sur le compte officiel de l'ONG Emmanuel. Après virement, contactez-nous pour recevoir votre reçu.</p>
-    <div class="rib-box">
-      <strong>Banque :</strong> [À compléter par l'ONG]<br>
-      <strong>Nom du compte :</strong> ONG Emmanuel – Mission Jesus In Action<br>
-      <strong>IBAN / RIB :</strong> [À compléter par l'ONG]<br>
-      <strong>Motif du virement :</strong> Investissement Dispositif Blessing – [Votre Nom]
-    </div>
-    <div class="pay-form" style="margin-top:15px">
-      <input type="text" placeholder="Votre nom complet" id="nom-vir">
-      <input type="email" placeholder="Votre email" id="email-vir">
-      <input type="text" placeholder="Référence du virement" id="ref-vir">
-      <textarea rows="3" placeholder="Commentaire (facultatif)" id="comm-vir"></textarea>
-      <button class="btn-pay" onclick="confirmPayment('virement')">📧 Notifier l'ONG du virement</button>
-    </div>
-  </div>
-
-  <!-- Espèces -->
-  <div class="tab-content" id="tab-especes">
-    <h3 style="color:var(--or-d);margin-bottom:15px">💵 Paiement en Espèces</h3>
-    <p style="color:#555;font-size:.9rem;margin-bottom:15px">Prenez rendez-vous au siège de l'ONG pour remettre votre investissement en espèces. Un reçu officiel vous sera délivré immédiatement.</p>
-    <div class="rib-box">
-      <strong>Adresse :</strong> Cité BNETD Angré Extension Djibi Nord, 10ème Tranche, Abidjan<br>
-      <strong>Horaires :</strong> Lundi – Vendredi : 8h00 – 17h00<br>
-      <strong>Contact :</strong> +225 05 46 03 30 25 / +225 07 47 44 63 73
-    </div>
-    <div class="pay-form" style="margin-top:15px">
-      <input type="text" placeholder="Votre nom complet" id="nom-esp">
-      <input type="tel" placeholder="Votre numéro de téléphone" id="tel-esp">
-      <textarea rows="2" placeholder="Commentaire ou date souhaitée pour le RDV" id="rdv-esp"></textarea>
-      <button class="btn-pay" onclick="confirmPayment('especes')">📅 Demander un rendez-vous</button>
+    <div class="tab-pane" id="pane-especes">
+      <div class="pay-card">
+        <h3>💵 Versement en Espèces</h3>
+        <div class="rib"><strong>Adresse :</strong> Cité BNETD Angré Extension Djibi Nord, 10ème Tranche, Abidjan<br><strong>Horaires :</strong> Lun–Ven : 8h00–17h00 · Sam : 9h00–13h00<br><strong>Contact :</strong> +225 05 46 03 30 25 / +225 07 47 44 63 73</div>
+        <div class="pay-form">
+          <input type="text" id="nom-e" placeholder="Votre nom complet *">
+          <input type="tel" id="tel-e" placeholder="Votre numéro de téléphone *">
+          <textarea rows="2" id="rdv-e" placeholder="Date et heure souhaitées pour le rendez-vous"></textarea>
+          <button class="btn-confirm" onclick="confirmer('especes')">📅 Demander un rendez-vous</button>
+        </div>
+      </div>
     </div>
   </div>
-</div>
+</section>
 
-<!-- CONTACT -->
-<section id="contact">
-  <div class="section-title">Nous Contacter</div>
-  <div class="section-line"></div>
+<section id="contact" class="contact-section">
+  <div class="s-chip">NOUS CONTACTER</div>
+  <h2 class="s-title">Contactez l'ONG Emmanuel</h2>
+  <p class="s-sub">Notre équipe est disponible pour toutes vos questions sur le programme et le partenariat investisseur.</p>
   <div class="contact-grid">
-    <div class="c-card"><div class="icon">📞</div><h3>Téléphone</h3><p><a href="tel:+2250546033025">+225 05 46 03 30 25</a><br><a href="tel:+2250747446373">+225 07 47 44 63 73</a></p></div>
-    <div class="c-card"><div class="icon">✉️</div><h3>Email</h3><p><a href="mailto:ongemmanueljn832@gmail.com">ongemmanueljn832@gmail.com</a></p></div>
-    <div class="c-card"><div class="icon">📍</div><h3>Adresse</h3><p>Cité BNETD Angré Extension<br>Djibi Nord, 10ème Tranche<br>Abidjan, Côte d'Ivoire</p></div>
-    <div class="c-card"><div class="icon">📋</div><h3>Agrément Officiel</h3><p>n° 0292/MIS/DGAT/DAG//SDVA<br>J.O. n°104 du 28/12/2023</p></div>
+    <div class="c-card fade-in"><div class="c-icon">📞</div><h3>Téléphone</h3><p><a href="tel:+2250546033025">+225 05 46 03 30 25</a><br><a href="tel:+2250747446373">+225 07 47 44 63 73</a></p></div>
+    <div class="c-card fade-in"><div class="c-icon">✉️</div><h3>Email</h3><p><a href="mailto:ongemmanueljn832@gmail.com">ongemmanueljn832@gmail.com</a></p></div>
+    <div class="c-card fade-in"><div class="c-icon">📍</div><h3>Adresse</h3><p>Cité BNETD Angré Extension<br>Djibi Nord, 10ème Tranche<br>Abidjan, Côte d'Ivoire</p></div>
+    <div class="c-card fade-in"><div class="c-icon">📋</div><h3>Agrément Officiel</h3><p>n° 0292/MIS/DGAT/DAG//SDVA<br>J.O. n°104 du 28/12/2023</p></div>
   </div>
 </section>
 
-<!-- FOOTER -->
 <footer>
   <p><span>ONG Emmanuel</span> · Mission Jesus In Action</p>
   <p>Programme Éden-Care · Dispositif Blessing · Abidjan, Côte d'Ivoire</p>
-  <p>n° 0292/MIS/DGAT/DAG//SDVA · J.O. n°104 du 28/12/2023</p>
-  <p style="margin-top:10px;font-size:.8rem">📞 +225 05 46 03 30 25 · ✉️ ongemmanueljn832@gmail.com</p>
+  <p>Agrément n° 0292/MIS/DGAT/DAG//SDVA · J.O. n°104 du 28/12/2023</p>
+  <div class="foot-links">
+    <a href="#mission">Mission</a><a href="#programmes">Programmes</a><a href="#dispositif">Dispositif</a><a href="#investir">Investir</a><a href="#paiement">Paiement</a><a href="#contact">Contact</a>
+  </div>
+  <p style="margin-top:16px;font-size:.8rem">📞 +225 05 46 03 30 25 · ✉️ ongemmanueljn832@gmail.com</p>
 </footer>
 
 <script>
-function showTab(id){
-  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
-  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
-  document.getElementById('tab-'+id).classList.add('active');
-  event.target.classList.add('active');
-}
-function selectOp(el,num){
-  el.closest('.pay-ops').querySelectorAll('.pay-op').forEach(o=>o.classList.remove('selected'));
-  el.classList.add('selected');
-  document.getElementById('orange-num').textContent='📱 Appuyez pour copier : +225 '+num.replace(/(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})/,'$1 $2 $3 $4 $5');
-  document.getElementById('orange-num').onclick=()=>copyNum(num);
-}
-function selectAmt(el,amt){
-  el.closest('.pay-amounts').querySelectorAll('.amount-btn').forEach(a=>a.classList.remove('selected'));
-  el.classList.add('selected');
-}
-function copyNum(num){
-  navigator.clipboard.writeText('+225'+num).then(()=>alert('✅ Numéro copié : +225 '+num)).catch(()=>alert('Numéro : +225 '+num));
-}
-function confirmPayment(method){
-  let nom='',tel='',mnt='',extra='';
-  if(method==='orange'){nom=document.getElementById('nom-orange').value;tel=document.getElementById('tel-orange').value;mnt=document.getElementById('mnt-orange').value;}
-  else if(method==='mtn'){nom=document.getElementById('nom-mtn').value;tel=document.getElementById('tel-mtn').value;mnt=document.getElementById('mnt-mtn').value;}
-  else if(method==='virement'){nom=document.getElementById('nom-vir').value;tel=document.getElementById('email-vir').value;mnt=document.getElementById('ref-vir').value;}
-  else if(method==='especes'){nom=document.getElementById('nom-esp').value;tel=document.getElementById('tel-esp').value;mnt=document.getElementById('rdv-esp').value;}
-  if(!nom){alert('Veuillez entrer votre nom complet');return;}
-  const methods={'orange':'Orange Money','mtn':'MTN Mobile Money','virement':'Virement Bancaire','especes':'Espèces / RDV'};
-  const msg=encodeURIComponent(`Bonjour ONG Emmanuel 🙏\n\nJe confirme mon versement :\n• Méthode : ${methods[method]}\n• Nom : ${nom}\n• Contact : ${tel}\n• Montant / Référence : ${mnt} FCFA\n\nMerci de confirmer la réception.`);
-  window.open(`https://wa.me/2250546033025?text=${msg}`,'_blank');
-}
+function showTab(id,btn){document.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));document.getElementById('pane-'+id).classList.add('active');btn.classList.add('active')}
+function selOp(el,num,tab){el.closest('.pay-ops').querySelectorAll('.pay-op').forEach(o=>o.classList.remove('sel'));el.classList.add('sel');if(tab==='orange'){const f='+225 '+num.replace(/(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})/,'$1 $2 $3 $4 $5');document.getElementById('num-orange').innerHTML='📋 Copier le numéro : '+f;document.getElementById('num-orange').onclick=()=>copyTel(num)}}
+function selAmt(el){el.closest('.amounts').querySelectorAll('.amt').forEach(a=>a.classList.remove('sel'));el.classList.add('sel')}
+function copyTel(num){const full='+225'+num;if(navigator.clipboard){navigator.clipboard.writeText(full).then(()=>toast('✅ Numéro copié : '+full)).catch(()=>toast('Numéro : '+full))}else{toast('Numéro : '+full)}}
+function toast(msg){let t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.style.cssText='position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:#1B5E20;color:#fff;padding:12px 24px;border-radius:30px;font-size:.92rem;font-weight:600;z-index:9999;box-shadow:0 4px 16px rgba(0,0,0,.2);transition:.3s';document.body.appendChild(t)}t.textContent=msg;t.style.opacity='1';setTimeout(()=>{t.style.opacity='0'},3000)}
+function confirmer(method){const f={orange:['nom-o','tel-o','mnt-o'],mtn:['nom-m','tel-m','mnt-m'],virement:['nom-v','email-v','ref-v'],especes:['nom-e','tel-e','rdv-e']};const l={orange:'Orange Money',mtn:'MTN Mobile Money',virement:'Virement Bancaire',especes:'Espèces / RDV'};const ids=f[method];const v=ids.map(id=>document.getElementById(id).value.trim());if(!v[0]){toast('⚠️ Veuillez entrer votre nom');return}const msg=`Bonjour ONG Emmanuel 🙏\n\nJe confirme mon versement :\n• Méthode : ${l[method]}\n• Nom : ${v[0]}\n• Contact : ${v[1]||'N/A'}\n• Montant / Référence : ${v[2]||'N/A'} FCFA\n\nMerci de confirmer la réception et d'envoyer le reçu officiel. 🙏`;window.open('https://wa.me/2250546033025?text='+encodeURIComponent(msg),'_blank')}
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')})},{threshold:0.12});
+document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
 </script>
 </body>
 </html>
